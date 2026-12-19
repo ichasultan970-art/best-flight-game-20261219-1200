@@ -1,0 +1,25 @@
+/* Langit Lentera — style.css: the page around the canvas. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #0b1020; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #e8ecf4;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#stage { width: min(1280px, 100vw); }
+#game {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #1d3a6e;
+  cursor: crosshair;
+}
+#hint {
+  margin: 8px 12px 0;
+  font-size: 13px;
+  color: #9aa8c0;
+  text-align: center;
+}
