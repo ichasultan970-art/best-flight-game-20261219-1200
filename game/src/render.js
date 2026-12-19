@@ -327,7 +327,7 @@ function drawObstacles(ctx, world, cam, basis, f, cx, horizon, time) {
 function drawAircraft(ctx, W, H, plane) {
   const cx = W / 2;
   const cy = H * 0.62;
-  const s = W / 1280;
+  const s = (W / 1280) * 1.15;
   ctx.save();
   ctx.translate(cx, cy);
   ctx.rotate(-plane.roll * 0.55);
@@ -537,6 +537,8 @@ function drawHud(ctx, world, plane, ui, W, H) {
     ctx.fillStyle = '#ffe9a8';
     ctx.font = `bold ${Math.round(12 * s + 3)}px sans-serif`;
     ctx.textAlign = 'center';
+    // Above the chevron: clear of the aircraft below it and of the
+    // centre message box above it.
     ctx.fillText(`CINCIN BERIKUTNYA ${Math.round(dist)} m`, W / 2, H * 0.52 - 66);
     ctx.textAlign = 'left';
   }

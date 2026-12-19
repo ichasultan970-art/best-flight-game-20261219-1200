@@ -18,7 +18,7 @@ Play it in a desktop browser with `node serve.ts`, then open http://localhost:81
 
 - **Fly**: Arrow keys or WASD — left/right banks and turns, up/down pitches the nose. **Shift** throttles up, **Ctrl** throttles down. The mouse steers too: move it to bank toward the cursor, hold the button for throttle.
 - **Rings**: fly through the centre of the gold ring ahead (+100). A near miss past a balloon or spire earns +25. A gentle touchdown on a runway after all rings are passed earns +250 plus a time bonus.
-- **Fuel & damage**: full throttle burns fuel; hitting a balloon or spire costs 34% damage; hitting the ground or a hillside ends the flight. Land gently (slow, level, on the runway) or crash trying.
+- **Fuel & damage**: full throttle burns fuel; hitting a balloon or spire costs 34% damage; hitting the ground or a hillside ends the flight. Land gently (slow, level, on the runway) or crash trying. A gentle stop on a runway mid-sortie refuels +40 and repairs −20 — press on low on fuel, or detour to a runway and lose time.
 - **Keys**: P pauses, M mutes the synthesised engine hum, R restarts the sortie, 1/2/3 picks a sortie on the title screen.
 - **Sound**: synthesised WebAudio engine hum, ring chime and landing fanfare — no sound files, no network requests.
 
@@ -26,10 +26,10 @@ Play it in a desktop browser with `node serve.ts`, then open http://localhost:81
 
 Taken from the game's own code in a headless browser, one deterministic scene each (`?shot=...&seed=1`):
 
-- `1-start.jpg` — title screen over the home runway at golden hour, three sorties to pick
-- `2-play.jpg` — mid-flight over the river, first ring passed, next ring ahead
-- `3-ring.jpg` — threading the third ring, score 300, balloons and spires around
-- `4-land.jpg` — final approach to the far runway, all 6 rings passed in Pendaratan Fajar
+- `1-start.jpg` — mid-flight over the river, first ring passed, next ring ahead, HUD lit
+- `2-play.jpg` — threading the third ring, score 300, balloons and spires around
+- `3-ring.jpg` — final approach to the far runway, all 6 rings passed in Pendaratan Fajar
+- `4-land.jpg` — title screen over the home runway at golden hour, three sorties to pick
 
 ---
 

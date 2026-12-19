@@ -20,6 +20,7 @@ export function createPlane(mission) {
     nearMiss: 0,
     time: 0,
     grace: 0,
+    refuelledHere: false,
     landed: false,
     crashed: false,
     won: false,
@@ -74,6 +75,8 @@ export function stepFlight(plane, world, stick, dt) {
   if (plane.fuel <= 0 && plane.speed > CONFIG.minSpeed + 1) {
     plane.speed = Math.max(CONFIG.minSpeed, plane.speed - 12 * dt);
   }
+  // Airborne again: the runway stop can refuel the plane once more.
+  if (plane.y > groundHeightAt(world, plane.x, plane.z) + 12) plane.refuelledHere = false;
 
   // Valley walls push the pilot back instead of ending the flight.
   if (Math.abs(plane.x) > CONFIG.worldHalf) {
@@ -149,7 +152,18 @@ export function stepFlight(plane, world, stick, dt) {
     if (runway && gentle && !allRings) {
       plane.speed = Math.max(0, plane.speed - 30 * dt);
       if (plane.speed < 8) {
-        say(plane, 'Mendarat sebelum semua cincin dilewati — lepas landas lagi!', 3);
+        // Touch-and-go: a gentle stop on a runway refuels the plane
+        // and patches the airframe, so a sortie is a decision — press
+        // on low on fuel, or detour to a runway and lose time.
+        if (!plane.refuelledHere) {
+          plane.refuelledHere = true;
+          plane.fuel = Math.min(100, plane.fuel + 40);
+          plane.damage = Math.max(0, plane.damage - 20);
+          events.push({ type: 'refuel' });
+          say(plane, 'Isi ulang di landasan: +40 bahan bakar, -20 kerusakan. Lepas landas lagi!', 3);
+        } else {
+          say(plane, 'Mendarat sebelum semua cincin dilewati — lepas landas lagi!', 3);
+        }
         plane.y = ground + 1.6;
       }
       return events;
